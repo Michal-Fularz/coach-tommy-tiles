@@ -16,8 +16,9 @@ event's course + rider tracks is covered, and tiles are recompressed
 ## Updating
 
 Run `download_tiles.py` in the verifier repo — it downloads every tile
-within ~2 km of any course or rider point in `data.js` (corridor tiling,
-skips existing files). Then sync the whole tree here and push:
+within ~2 km of any course or rider point in the verifier's per-event
+bundles (`data/app/<event>.js`; corridor tiling, skips existing files).
+Then sync the whole tree here and push:
 
 ```bash
 rsync -a --delete ~/p/coach-tommy-verifier/tiles/ tiles/
@@ -27,5 +28,7 @@ git add -A && git commit -m "tiles: <what/why>" && git push
 `--delete` makes this repo mirror the verifier's `tiles/`, so tiles pruned
 there (e.g. when the corridor set is recomputed) disappear here too.
 
-Deploys run via GitHub Actions on push. Note the Pages CDN can serve
-404s for a few minutes after a push while the new deployment propagates.
+Changes go through a feature branch + PR; merging to `main` triggers the
+deploy. Deploys run via GitHub Actions on push. Note the Pages CDN can
+serve 404s for a few minutes after a push while the new deployment
+propagates.
